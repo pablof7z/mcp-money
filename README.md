@@ -4,6 +4,10 @@
 
 An MCP (Model Context Protocol) money implementation for Nostr using NDK (Nostr Development Kit) with Cashu ecash functionality.
 
+<a href="https://glama.ai/mcp/servers/@pablof7z/mcp-money">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@pablof7z/mcp-money/badge" alt="Money MCP server" />
+</a>
+
 ## Features
 
 - **Cashu Wallet Integration**: Full support for Cashu ecash mints and tokens
