@@ -560,7 +560,7 @@ class MCPServer {
           },
           {
             name: 'pay',
-            description: 'Pay a Lightning invoice',
+            description: 'Pay a Lightning invoice. Returns the payment preimage on success.',
             inputSchema: {
               type: 'object',
               properties: {
@@ -643,18 +643,24 @@ class MCPServer {
           throw new Error('bolt11 invoice is required');
         }
         const payResult = await this.wallet.pay(bolt11);
-        
+
         if (payResult && payResult.success !== false) {
-          return { 
-            content: [{ type: 'text', text: 'Payment successful' }],
+          const preimage = payResult?.preimage;
+          const text = preimage
+            ? `Payment successful. Preimage: ${preimage}`
+            : 'Payment successful (no preimage returned)';
+          return {
+            content: [{ type: 'text', text }],
             success: true,
+            preimage: preimage || null,
             bolt11,
             payResult
           };
         } else {
-          return { 
+          return {
             content: [{ type: 'text', text: 'Payment failed' }],
             success: false,
+            preimage: null,
             bolt11,
             payResult
           };
